@@ -1,0 +1,26 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v4
+
+      - name: Установить Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Собрать EXE
+        run: cargo build --release
+
+      - name: Сохранить готовый EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: 99SQUAD-Launcher-Windows
+          path: target/release/*.exe
